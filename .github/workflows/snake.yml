@@ -31,12 +31,17 @@ jobs:
             dist/github-contribution-grid-snake.svg?color_snake=#12386b&color_dots=#e8eef6,#b5cdee,#7fa9e2,#4a84d3,#2a69c4
             dist/github-contribution-grid-snake-dark.svg?color_snake=#eaf2ff&color_dots=#161b22,#143a6b,#1f5aa3,#3f86da,#6aa9f7
 
-      # Runs started from other branches only check that the images can be made
+      # The output branch only ever holds the latest images.
+      # Runs started from other branches just check that they can be made.
       - name: Push to output branch
         if: github.ref == 'refs/heads/main'
-        uses: crazy-max/ghaction-github-pages@v3.1.0
-        with:
-          target_branch: output
-          build_dir: dist
+        working-directory: dist
+        run: |
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Update activity images"
+          git push -qf "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" output
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

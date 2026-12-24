@@ -1,7 +1,7 @@
 <p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Hatsuki. National College of Technology, Japan. Web, automation, systems.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/main/assets/header-dark.svg">
+  <img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/main/assets/header-light.svg" width="100%" alt="Hatsuki. National College of Technology, Japan. Web, automation, systems.">
 </picture>
 </p>
 
@@ -9,52 +9,49 @@ I'm a student at a National College of Technology in Japan. I build software for
 
 ## Projects
 
-<table>
-<tr>
-<td width="50%" valign="top">
+The apps and their documentation are in Japanese.
+
+### [Blog Studio](https://github.com/hatsuki-blue/blog-app)
+
+Write a post for an Astro blog, drop in images and push it to GitHub, all from one app. Photos are resized and lose their location data on the way in. The phone version needs no PC and no Git.
+
+Built with JavaScript and Electron. Before each release, the packaged app is tested on Windows, macOS and Linux, from first launch to publishing a post. [Download it](https://github.com/hatsuki-blue/blog-app/releases/latest) or [open the phone version](https://hatsuki-blue.github.io/blog-app/).
+
+<p>
 <a href="https://github.com/hatsuki-blue/blog-app">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/blog-studio-dark.png">
-  <img src="assets/blog-studio-light.png" width="100%" alt="Blog Studio: a list of posts, a Markdown editor and a live preview">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/main/assets/blog-studio-dark.png">
+  <img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/main/assets/blog-studio-light.png" width="100%" alt="Blog Studio: a list of posts, a Markdown editor and a live preview">
 </picture>
 </a>
-<h3><a href="https://github.com/hatsuki-blue/blog-app">Blog Studio</a></h3>
-<p>Write a post for an Astro blog, drop in images and push it to GitHub from one app. It also runs on phones as a web app, with no PC or Git needed.</p>
-<p><b>JavaScript, Electron, PWA</b><br>
-<a href="https://github.com/hatsuki-blue/blog-app/releases/latest">Download</a> for Windows, macOS and Linux</p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/hatsuki-blue/task-watch">
-<img src="assets/task-watch.png" width="100%" alt="Task Watch: the timer and stopwatch panels above the Windows taskbar, in light and dark">
-</a>
-<h3><a href="https://github.com/hatsuki-blue/task-watch">Task Watch</a></h3>
-<p>A timer and stopwatch that stay visible in the Windows taskbar. Start and stop them there without taking focus from the app you are working in.</p>
-<p><b>C#, WPF</b><br>
-A single .exe for Windows 10 and 11, nothing to install</p>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<h3><a href="https://github.com/hatsuki-blue/claude-use">Claude usage monitor</a></h3>
-<p>Shows how much of your 5-hour and weekly Claude limits you have used, right in the Windows taskbar. Unofficial.</p>
-<p><b>C#, WPF</b></p>
-</td>
-<td valign="top">
-<h3><a href="https://github.com/hatsuki-blue/countdown-bot">Countdown bot</a></h3>
-<p>Keeps a Discord channel for each event, named with the days left and updated every midnight.</p>
-<p><b>Python, discord.py</b></p>
-</td>
-</tr>
-</table>
+</p>
 
-GitHub Actions builds and tests all three desktop apps. The apps and their documentation are in Japanese.
+### [Task Watch](https://github.com/hatsuki-blue/task-watch)
+
+A timer and stopwatch that live in the Windows taskbar, so the time is always in view. Starting and stopping them never takes the keyboard away from the app you are working in.
+
+Built with C# and WPF as a single .exe for Windows 10 and 11. The timing and layout code is kept apart from the Windows code, and unit tests cover it on every push.
+
+<p>
+<a href="https://github.com/hatsuki-blue/task-watch">
+<img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/main/assets/task-watch.png" width="100%" alt="Task Watch: the timer and stopwatch panels above the Windows taskbar, in light and dark">
+</a>
+</p>
+
+### [Claude usage monitor](https://github.com/hatsuki-blue/claude-use)
+
+Shows how much of your 5-hour and weekly Claude limits you have used, right in the Windows taskbar. It asks the copy of Claude Code already on your PC, so it never touches your login details. Built with C# and WPF. Unofficial.
+
+### [Countdown bot](https://github.com/hatsuki-blue/countdown-bot)
+
+Keeps a Discord channel for each event, named with the days left and updated every midnight. Built with Python and discord.py.
 
 ## Tools
 
 <table>
 <tr><th align="left">Languages</th><td>JavaScript, Python, C#, Java, Go, HTML, CSS</td></tr>
 <tr><th align="left">Platforms</th><td>Node.js, Electron, .NET, Linux, Docker, GitHub Actions</td></tr>
-<tr><th align="left">Learning now</th><td>Go, and more of Python and the web</td></tr>
+<tr><th align="left">Learning now</th><td>Go, Python, web technologies</td></tr>
 </table>
 
 ## Activity
@@ -62,7 +59,7 @@ GitHub Actions builds and tests all three desktop apps. The apps and their docum
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/stats-dark.svg">
-  <img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/stats-light.svg" width="100%" alt="Contributions per week over the last 12 months, and the languages used in public projects">
+  <img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/stats-light.svg" width="100%" alt="Contributions in the last 12 months, and the languages used in public projects">
 </picture>
 </p>
 

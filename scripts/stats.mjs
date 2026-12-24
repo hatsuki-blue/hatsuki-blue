@@ -14,7 +14,6 @@ const QUERY = `query ($login: String!, $after: String) {
 		contributionsCollection {
 			contributionCalendar {
 				totalContributions
-				weeks { contributionDays { date contributionCount } }
 			}
 		}
 		repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
@@ -51,97 +50,44 @@ export async function load(login, token) {
 		for (const { size, node } of languages.edges) sizes.set(node.name, (sizes.get(node.name) ?? 0) + size);
 	}
 
-	const { totalContributions, weeks } = user.contributionsCollection.contributionCalendar;
 	return {
-		total: totalContributions,
-		weeks: weeks.map(({ contributionDays: days }) => ({
-			start: days[0].date,
-			counts: days.map((day) => day.contributionCount),
-		})),
+		total: user.contributionsCollection.contributionCalendar.totalContributions,
 		repositories: repositories.length,
 		languages: [...sizes].map(([name, size]) => ({ name: SHORT_NAMES[name] ?? name, size })).sort((a, b) => b.size - a.size),
 	};
 }
 
-export function draw({ total, weeks, repositories, languages }, theme) {
-	const [width, height, edge] = [840, 400, 12];
-	const [left, right] = [44, width - 44];
+export function draw({ total, repositories, languages }, theme) {
+	const [width, height, edge] = [840, 236, 12];
+	const [left, right, divider] = [44, width - 44, 372];
 	const number = (n) => n.toLocaleString("en-US");
-	const label = { size: 16, fill: theme.muted };
-	const body = [];
+	const label = { size: 17, fill: theme.muted };
+	const body = [line(divider, edge, divider, height - edge, theme.line, 1.5)];
 
-	// Figures
-	const activeDays = weeks.flatMap((w) => w.counts).filter(Boolean).length;
-	body.push(text(number(total), left - 3, 88, { size: 64, weight: 600, fill: theme.ink }));
-	body.push(text("contributions in the last 12 months", left, 114, label));
-	[
-		["active days", activeDays, right - 170],
-		["public repositories", repositories, right],
-	].forEach(([name, value, x]) => {
-		body.push(text(number(value), x, 88, { size: 32, weight: 600, fill: theme.ink, anchor: "end" }));
-		body.push(text(name, x, 114, { ...label, anchor: "end" }));
-	});
+	body.push(text(number(total), left - 3, 92, { size: 72, weight: 600, fill: theme.ink }));
+	body.push(text("contributions in the last 12 months", left, 118, label));
+	body.push(text(number(repositories), left - 1, 176, { size: 36, weight: 600, fill: theme.ink }));
+	body.push(text("public repositories", left, 202, label));
 
-	// Contributions per week
-	const [top, base] = [160, 254];
-	const slot = (right - left) / weeks.length;
-	const barWidth = Math.min(slot - 3, 24);
-	const sums = weeks.map((w) => w.counts.reduce((a, b) => a + b, 0));
-	const peak = Math.max(...sums, 1);
-	const peakAt = sums.indexOf(peak);
-	body.push(line(left, base + 0.5, right, base + 0.5, theme.line));
-	sums.forEach((sum, i) => {
-		if (!sum) return;
-		const h = Math.max((sum / peak) * (base - top), 2);
-		const r = Math.min(4, h, barWidth / 2);
-		const x = left + i * slot + (slot - barWidth) / 2;
-		const f = (n) => n.toFixed(1);
-		body.push(
-			`<path fill="${theme.accent}" d="M${f(x)} ${base}v${f(r - h)}q0 ${-r} ${r} ${-r}h${f(barWidth - 2 * r)}q${r} 0 ${r} ${r}v${f(h - r)}z"/>`,
-		);
-	});
-	if (peakAt >= 0) {
-		const x = left + (peakAt + 0.5) * slot;
-		const anchor = x > right - 60 ? "end" : x < left + 60 ? "start" : "middle";
-		const at = { start: left, middle: x, end: right }[anchor];
-		body.push(text(`${number(peak)} in a week`, at, top - 9, { size: 16, fill: theme.ink, anchor }));
-	}
-
-	// Month names, where a new month begins and there is room for the name
-	let last = -Infinity;
-	weeks.forEach(({ start }, i) => {
-		const month = start.slice(0, 7);
-		const x = left + i * slot;
-		if (i === 0 || month === weeks[i - 1].start.slice(0, 7) || x - last < 44 || x > right - 28) return;
-		body.push(text(new Date(start).toLocaleString("en-US", { month: "short", timeZone: "UTC" }), x, base + 22, label));
-		last = x;
-	});
-
-	// Languages
-	const blockTop = 298;
 	const sum = languages.reduce((a, l) => a + l.size, 0);
+	const share = ({ size }) => (size / sum < 0.01 ? "<1%" : `${Math.round((size / sum) * 100)}%`);
 	const shown = languages.slice(0, LANGUAGES_SHOWN);
-	const gap = 28;
-	const column = (right - left - gap * (LANGUAGES_SHOWN - 1)) / LANGUAGES_SHOWN;
-	body.push(line(edge, blockTop, width - edge, blockTop, theme.line, 1.5));
-	body.push(text("Languages in public projects, by code size", left, blockTop + 26, label));
-	shown.forEach(({ name, size }, i) => {
-		const x = left + i * (column + gap);
-		const share = size / sum;
-		const percent = share < 0.01 ? "<1%" : `${Math.round(share * 100)}%`;
-		const room = column - textWidth(percent, { size: 18 }) - 8;
-		const nameSize = Math.min(18, (18 * room) / textWidth(name, { size: 18 }));
-		body.push(text(name, x, blockTop + 56, { size: nameSize, fill: theme.ink }));
-		body.push(text(percent, x + column, blockTop + 56, { size: 18, fill: theme.ink, anchor: "end" }));
-		body.push(`<rect x="${x}" y="${blockTop + 66}" width="${column}" height="6" rx="3" fill="${theme.faint}"/>`);
-		body.push(
-			`<rect x="${x}" y="${blockTop + 66}" width="${Math.max(column * share, 6).toFixed(1)}" height="6" rx="3" fill="${theme.accent}"/>`,
-		);
+	const x = divider + 32;
+	const [barLeft, barRight] = [x + 118, right - 52];
+	body.push(text("Languages in public projects, by code size", x, 48, label));
+	shown.forEach((language, i) => {
+		const y = 82 + i * 30;
+		const size = Math.min(19, (19 * 106) / textWidth(language.name, { size: 19 }));
+		// Bars are drawn to scale against the largest language
+		const length = Math.max((language.size / shown[0].size) * (barRight - barLeft), 4);
+		body.push(text(language.name, x, y, { size, fill: theme.ink }));
+		body.push(`<path fill="${theme.accent}" d="M${barLeft} ${y - 12}h${(length - 4).toFixed(1)}q4 0 4 4v2q0 4 -4 4h${(4 - length).toFixed(1)}z"/>`);
+		body.push(text(share(language), right, y, { size: 19, fill: theme.ink, anchor: "end" }));
 	});
 
 	const title =
-		`${number(total)} contributions in the last 12 months, ${number(activeDays)} active days, ${number(repositories)} public repositories. ` +
-		`Languages: ${shown.map((l) => `${l.name} ${Math.round((l.size / sum) * 100)}%`).join(", ")}`;
+		`${number(total)} contributions in the last 12 months, ${number(repositories)} public repositories. ` +
+		`Languages: ${shown.map((l) => `${l.name} ${share(l)}`).join(", ")}`;
 	return sheet({ width, height, theme, title, body });
 }
 
