@@ -52,7 +52,7 @@ GitHub Actions builds and tests all three desktop apps. The apps and their docum
 ## Tools
 
 <table>
-<tr><th align="left">Languages</th><td>JavaScript, Python, C#, Go, HTML, CSS</td></tr>
+<tr><th align="left">Languages</th><td>JavaScript, Python, C#, Java, Go, HTML, CSS</td></tr>
 <tr><th align="left">Platforms</th><td>Node.js, Electron, .NET, Linux, Docker, GitHub Actions</td></tr>
 <tr><th align="left">Learning now</th><td>Go, and more of Python and the web</td></tr>
 </table>
