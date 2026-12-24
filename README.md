@@ -1,191 +1,74 @@
-<!-- ╔══════════════════════════════════════════════════════════════╗ -->
-<!-- ║                        HATSUKI                              ║ -->
-<!-- ║              GitHub Profile README                          ║ -->
-<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Hatsuki. National College of Technology, Japan. Web, automation, systems.">
+</picture>
+</p>
 
-<div align="center">
+I'm a student at a National College of Technology in Japan. I build software for small everyday chores: apps that sit in the Windows taskbar, a tool for writing and publishing blog posts, bots for Discord.
 
-<!-- ─────────────── HEADER BANNER ─────────────── -->
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,30:131a2e,60:1a2744,100:1f6feb&height=240&section=header&text=Hatsuki&fontSize=82&fontColor=58a6ff&fontAlignY=32&desc=Building%20the%20future%2C%20one%20commit%20at%20a%20time.&descSize=16&descColor=8b949e&descAlignY=54&animation=fadeIn&stroke=1f6feb&strokeWidth=1" width="100%" />
-
-<!-- ─────────────── TYPING SVG ─────────────── -->
-
-<br/>
-
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3500&pause=1200&color=58A6FF&center=true&vCenter=true&repeat=true&width=520&height=30&lines=%E2%9C%A8+Welcome+to+my+GitHub!;%F0%9F%8E%93+Student+at+National+College+of+Technology;%F0%9F%8C%90+Passionate+about+Web+Dev+%26+Automation;%F0%9F%9A%80+Always+learning%2C+always+building" alt="Typing SVG" />
-</a>
-
-<br/><br/>
-
-</div>
-
-<br/>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- ABOUT ME                                                       -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-
-<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People/Technologist.png" width="24" align="top" />&nbsp;&nbsp;<strong><code>About Me</code></strong>
-
-<br/><br/>
-
-<div align="center">
-
-<table width="100%" style="table-layout: fixed;">
-<tr>
-<td width="50%" valign="top" style="width:50%;">
-
-```yaml
-profile:
-  name:       Hatsuki
-  location:   Japan 🇯🇵
-  education:  National College of Technology
-
-fields:
-  - Web Development
-  - Automation & Scripting
-  - Systems Programming
-```
-
-</td>
-<td width="50%" valign="top" style="width:50%;">
-
-```yaml
-currently_learning:
-  - Go
-  - Python
-  - Web Technologies
-
-goals:
-  - Write clean, readable code
-  - Continuously improve skills
-  - Contribute to open-source
-```
-
-</td>
-</tr>
-</table>
-
-</div>
-
-<br/>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- TECH STACK                                                     -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-
-<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Hammer%20and%20Wrench.png" width="24" align="top" />&nbsp;&nbsp;<strong><code>Tech Stack</code></strong>
-
-<br/><br/>
-
-<div align="center">
+## Projects
 
 <table>
 <tr>
-<td align="center" width="50%">
-
-**`Languages`**
-
-<br/>
-
-<img src="https://skillicons.dev/icons?i=go,python,js&theme=dark" />
-<br/><br/>
-<img src="https://skillicons.dev/icons?i=html,css&theme=dark" />
-
+<td width="50%" valign="top">
+<a href="https://github.com/hatsuki-blue/blog-app">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/blog-studio-dark.png">
+  <img src="assets/blog-studio-light.png" width="100%" alt="Blog Studio: a list of posts, a Markdown editor and a live preview">
+</picture>
+</a>
+<h3><a href="https://github.com/hatsuki-blue/blog-app">Blog Studio</a></h3>
+<p>Write a post for an Astro blog, drop in images and push it to GitHub from one app. It also runs on phones as a web app, with no PC or Git needed.</p>
+<p><b>JavaScript, Electron, PWA</b><br>
+<a href="https://github.com/hatsuki-blue/blog-app/releases/latest">Download</a> for Windows, macOS and Linux</p>
 </td>
-<td align="center" width="50%">
-
-**`Tools & Platforms`**
-
-<br/>
-
-<img src="https://skillicons.dev/icons?i=git,github,vscode&theme=dark" />
-<br/><br/>
-<img src="https://skillicons.dev/icons?i=linux,docker&theme=dark" />
-
+<td width="50%" valign="top">
+<a href="https://github.com/hatsuki-blue/task-watch">
+<img src="assets/task-watch.png" width="100%" alt="Task Watch: the timer and stopwatch panels above the Windows taskbar, in light and dark">
+</a>
+<h3><a href="https://github.com/hatsuki-blue/task-watch">Task Watch</a></h3>
+<p>A timer and stopwatch that stay visible in the Windows taskbar. Start and stop them there without taking focus from the app you are working in.</p>
+<p><b>C#, WPF</b><br>
+A single .exe for Windows 10 and 11, nothing to install</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<h3><a href="https://github.com/hatsuki-blue/claude-use">Claude usage monitor</a></h3>
+<p>Shows how much of your 5-hour and weekly Claude limits you have used, right in the Windows taskbar. Unofficial.</p>
+<p><b>C#, WPF</b></p>
+</td>
+<td valign="top">
+<h3><a href="https://github.com/hatsuki-blue/countdown-bot">Countdown bot</a></h3>
+<p>Keeps a Discord channel for each event, named with the days left and updated every midnight.</p>
+<p><b>Python, discord.py</b></p>
 </td>
 </tr>
 </table>
 
-</div>
+GitHub Actions builds and tests all three desktop apps. The apps and their documentation are in Japanese.
 
-<br/>
+## Tools
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- GITHUB STATS                                                   -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<table>
+<tr><th align="left">Languages</th><td>JavaScript, Python, C#, Go, HTML, CSS</td></tr>
+<tr><th align="left">Platforms</th><td>Node.js, Electron, .NET, Linux, Docker, GitHub Actions</td></tr>
+<tr><th align="left">Learning now</th><td>Go, and more of Python and the web</td></tr>
+</table>
 
-<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Fire.png" width="24" align="top" />&nbsp;&nbsp;<strong><code>GitHub Stats</code></strong>
+## Activity
 
-<br/><br/>
-
-<div align="center">
-
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=hatsuki-blue&show_icons=true&theme=github_dark&hide_border=true&bg_color=00000000&title_color=58a6ff&icon_color=1f6feb&text_color=c9d1d9&ring_color=1f6feb&count_private=true&border_radius=12" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=hatsuki-blue&show_icons=true&theme=transparent&hide_border=true&count_private=true&border_radius=12" alt="GitHub Stats" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/stats-dark.svg">
+  <img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/stats-light.svg" width="100%" alt="Contributions per week over the last 12 months, and the languages used in public repositories">
 </picture>
-&nbsp;&nbsp;
+</p>
+
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=hatsuki-blue&layout=compact&theme=github_dark&hide_border=true&bg_color=00000000&title_color=58a6ff&text_color=c9d1d9&langs_count=6&border_radius=12" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=hatsuki-blue&layout=compact&theme=transparent&hide_border=true&langs_count=6&border_radius=12" alt="Top Languages" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/github-contribution-grid-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/github-contribution-grid-snake.svg" width="100%" alt="A snake eating its way through the contribution graph">
 </picture>
-
-<br/><br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=hatsuki-blue&theme=transparent&hide_border=true&ring=1f6feb&fire=58a6ff&currStreakLabel=58a6ff&sideLabels=8b949e&currStreakNum=c9d1d9&sideNums=c9d1d9&dates=8b949e&stroke=1f6feb30&border_radius=12" />
-  <img src="https://streak-stats.demolab.com?user=hatsuki-blue&hide_border=true&border_radius=12" alt="GitHub Streak" />
-</picture>
-
-</div>
-
-<br/>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- ACTIVITY                                                       -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-
-<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Glowing%20Star.png" width="24" align="top" />&nbsp;&nbsp;<strong><code>Activity</code></strong>
-
-<br/><br/>
-
-<div align="center">
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hatsuki-blue&theme=github_dark" alt="GitHub activity summary" width="100%" />
-
-</div>
-
-<br/>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- CONTRIBUTION SNAKE                                             -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-
-<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Snake.png" width="24" align="top" />&nbsp;&nbsp;<strong><code>Contribution Graph</code></strong>
-
-<br/><br/>
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/github-contribution-grid-snake.svg" />
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/github-contribution-grid-snake.svg" width="100%" />
-</picture>
-
-</div>
-
-<br/>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- FOOTER                                                         -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,30:131a2e,60:1a2744,100:1f6feb&height=120&section=footer" width="100%" />
-
-</div>
+</p>

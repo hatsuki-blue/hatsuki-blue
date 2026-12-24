@@ -1,4 +1,4 @@
-name: Generate Snake Animation
+name: Update activity images
 
 on:
   schedule:
@@ -16,15 +16,24 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      - uses: actions/checkout@v6
+
+      - name: Generate stats SVGs
+        run: node scripts/stats.mjs "$GITHUB_REPOSITORY_OWNER" dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Generate snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=#12386b&color_dots=#e8eef6,#b5cdee,#7fa9e2,#4a84d3,#2a69c4
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#eaf2ff&color_dots=#161b22,#143a6b,#1f5aa3,#3f86da,#6aa9f7
 
+      # Runs started from other branches only check that the images can be made
       - name: Push to output branch
+        if: github.ref == 'refs/heads/main'
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
