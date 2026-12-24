@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 import { line, sheet, text, textWidth, themes } from "./draw.mjs";
 
 const LANGUAGES_SHOWN = 5;
+// Left out of the languages: editor configuration, not a project
+const NOT_PROJECTS = ["nvim"];
 const SHORT_NAMES = { "Jupyter Notebook": "Jupyter" };
 
 const QUERY = `query ($login: String!, $after: String) {
@@ -44,8 +46,10 @@ export async function load(login, token) {
 	}
 
 	const sizes = new Map();
-	for (const { languages } of repositories)
+	for (const { name, languages } of repositories) {
+		if (NOT_PROJECTS.includes(name)) continue;
 		for (const { size, node } of languages.edges) sizes.set(node.name, (sizes.get(node.name) ?? 0) + size);
+	}
 
 	const { totalContributions, weeks } = user.contributionsCollection.contributionCalendar;
 	return {
@@ -120,7 +124,7 @@ export function draw({ total, weeks, repositories, languages }, theme) {
 	const gap = 28;
 	const column = (right - left - gap * (LANGUAGES_SHOWN - 1)) / LANGUAGES_SHOWN;
 	body.push(line(edge, blockTop, width - edge, blockTop, theme.line, 1.5));
-	body.push(text("Languages in public repositories, by code size", left, blockTop + 26, label));
+	body.push(text("Languages in public projects, by code size", left, blockTop + 26, label));
 	shown.forEach(({ name, size }, i) => {
 		const x = left + i * (column + gap);
 		const share = size / sum;

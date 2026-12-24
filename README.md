@@ -62,7 +62,7 @@ GitHub Actions builds and tests all three desktop apps. The apps and their docum
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/stats-dark.svg">
-  <img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/stats-light.svg" width="100%" alt="Contributions per week over the last 12 months, and the languages used in public repositories">
+  <img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/output/stats-light.svg" width="100%" alt="Contributions per week over the last 12 months, and the languages used in public projects">
 </picture>
 </p>
 
