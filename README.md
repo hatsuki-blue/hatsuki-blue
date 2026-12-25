@@ -11,6 +11,18 @@ I'm a student at a National College of Technology in Japan. I build software for
 
 The apps and their documentation are in Japanese.
 
+### [Quake Taskbar](https://github.com/hatsuki-blue/quake-taskbar)
+
+Puts Japan's earthquake early warnings in the Windows taskbar: how strong the shaking will be where you are, and how many seconds until it arrives. It also shows tsunami warnings and recent earthquakes. The warning pictured is the built-in drill. Unofficial, so keep the alerts on your phone switched on.
+
+Built with C# and Windows Forms. Warnings come in from at least two sources, so the app keeps working when one goes down. The code that decides when to alert you is kept apart from the Windows code and has its own tests. [Download it](https://github.com/hatsuki-blue/quake-taskbar/releases/latest).
+
+<p>
+<a href="https://github.com/hatsuki-blue/quake-taskbar">
+<img src="https://raw.githubusercontent.com/hatsuki-blue/hatsuki-blue/main/assets/quake-taskbar.png" width="100%" alt="Quake Taskbar: the list of recent earthquakes, and a drill of an early warning with a map and a countdown, each above the taskbar">
+</a>
+</p>
+
 ### [Blog Studio](https://github.com/hatsuki-blue/blog-app)
 
 Write a post for an Astro blog, drop in images and push it to GitHub, all from one app. Photos are resized and lose their location data on the way in. The phone version needs no PC and no Git.
@@ -30,7 +42,7 @@ Built with JavaScript and Electron. Before each release, the packaged app is tes
 
 A timer and stopwatch that live in the Windows taskbar, so the time is always in view. Starting and stopping them never takes the keyboard away from the app you are working in.
 
-Built with C# and WPF as a single .exe for Windows 10 and 11. The timing and layout code is kept apart from the Windows code, and unit tests cover it on every push.
+Built with C# and WPF as a single .exe for Windows 10 and 11. The timing and layout code is kept apart from the Windows code, and unit tests cover it on every push. [Download it](https://github.com/hatsuki-blue/task-watch/releases/latest).
 
 <p>
 <a href="https://github.com/hatsuki-blue/task-watch">
